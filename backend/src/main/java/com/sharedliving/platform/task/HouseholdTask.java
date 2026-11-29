@@ -1,20 +1,29 @@
 package com.sharedliving.platform.task;
 
+import java.time.LocalDateTime;
+
 public class HouseholdTask {
 
     private long id;
+    private User creator;
     private String title;
     private String description;
+    private LocalDateTime dueDate;
     private boolean completed;
+    private Flat flat;
+
 
     public HouseholdTask() {
     }
 
-    public HouseholdTask(Long id, String title, String description, boolean completed){
+    public HouseholdTask(Long id, String title, String description, boolean completed, LocalDateTime dueDate, User creator, Flat flat){
         this.id = id;
         this.title = title;
         this.description = description;
         this.completed = completed;
+        this.dueDate = dueDate;
+        this.creator = creator;
+        this.flat = flat;
     }
 
     public Long getId(){
@@ -47,5 +56,29 @@ public class HouseholdTask {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public LocalDateTime getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDateTime dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public User getCreator() {
+        return creator;
+    }
+
+    public void setCreator(User creator) {
+        this.creator = creator;
+    }
+
+    public Flat getFlat() {
+        return flat;
+    }
+
+    public void setFlat(Flat flat) {
+        this.flat = flat;
     }
 }

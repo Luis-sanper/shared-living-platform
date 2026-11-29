@@ -26,10 +26,7 @@ public class TaskController {
 
     @PostMapping
     public HouseholdTask createTask(@RequestBody Map<String, String> data) {
-        return taskService.createTask(
-                data.get("title"),
-                data.get("description")
-        );
+        return taskService.createTask(data.get("title"), data.get("description"));
     }
 }
 
