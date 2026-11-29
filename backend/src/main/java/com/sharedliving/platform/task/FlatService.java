@@ -29,7 +29,7 @@ public class FlatService {
            tenant.leaveFlat();
        }
 
-       flat.getTenants().clear();
+        flat.removeAllTenants();
         landlord.removeFlat(flat);
     }
 

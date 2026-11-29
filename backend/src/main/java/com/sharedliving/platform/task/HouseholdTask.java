@@ -2,19 +2,31 @@ package com.sharedliving.platform.task;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class HouseholdTask {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @ManyToOne
     private User creator;
     private String title;
     private String description;
     private LocalDateTime dueDate;
     private boolean completed;
+    @ManyToOne
     private Flat flat;
 
 
     public HouseholdTask() {
     }
+
 
     public HouseholdTask(Long id, String title, String description, boolean completed, LocalDateTime dueDate, User creator, Flat flat){
         this.id = id;

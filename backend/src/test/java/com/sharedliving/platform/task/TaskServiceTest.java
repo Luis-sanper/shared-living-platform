@@ -6,11 +6,14 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import static org.mockito.Mockito.mock;
+
 public class TaskServiceTest {
 
     @Test
     void createdTaskShouldHaveIdAndStartIncomplete() {
-        TaskService taskService = new TaskService();
+        HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
+        TaskService taskService = new TaskService(repository);
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -43,7 +46,8 @@ public class TaskServiceTest {
 
     @Test
     void createdTasksShouldBeStoredAndUseDifferentIds() {
-        TaskService taskService = new TaskService();
+        HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
+        TaskService taskService = new TaskService(repository);
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -78,7 +82,8 @@ public class TaskServiceTest {
 
     @Test
     void shouldRejectTaskWithoutTitle() {
-        TaskService taskService = new TaskService();
+        HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
+        TaskService taskService = new TaskService(repository);
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -101,7 +106,8 @@ public class TaskServiceTest {
 
     @Test
     void shouldRejectTaskWithoutDescription() {
-        TaskService taskService = new TaskService();
+        HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
+        TaskService taskService = new TaskService(repository);
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -124,7 +130,8 @@ public class TaskServiceTest {
 
     @Test
     void shouldRejectTenantFromDifferentFlat() {
-        TaskService taskService = new TaskService();
+        HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
+        TaskService taskService = new TaskService(repository);
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);

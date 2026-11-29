@@ -3,22 +3,47 @@ package com.sharedliving.platform.task;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Flat {
 
-    private long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
+    @ManyToOne
     private LandLordProfile landlord;
     private String description;
 
+    @OneToMany(mappedBy = "flat")
     private List<TenantProfile> tenants = new ArrayList<>();
+    @OneToMany(mappedBy = "flat")
     private List<HouseholdTask> tasks = new ArrayList<>();
+    @OneToMany
     private List<Room> rooms = new ArrayList<>();
+
+    public Flat() {
+    }
 
     public Flat(long id, String name, LandLordProfile landlord, String description){
         this.id = id;
         this.name = name;
         this.landlord = landlord;
         this.description = description;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public void setName(String name){
@@ -63,6 +88,10 @@ public class Flat {
 
     public void removeTenant(TenantProfile tenant){
         tenants.remove(tenant);
+    }
+
+    public void removeAllTenants() {
+        tenants.clear();
     }
 
     public void addTask(HouseholdTask task){
