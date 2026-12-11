@@ -13,7 +13,7 @@ public class HouseholdTask {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @ManyToOne
     private User creator;
     private String title;

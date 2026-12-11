@@ -9,7 +9,7 @@ public class FlatTest {
     @Test
     void shouldAddRoomToFlat() {
         Flat flat = new Flat(
-                1L,
+                null,
                 "Test Flat",
                 null,
                 "Test description"

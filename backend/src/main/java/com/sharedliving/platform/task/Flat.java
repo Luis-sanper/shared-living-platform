@@ -31,18 +31,18 @@ public class Flat {
     public Flat() {
     }
 
-    public Flat(long id, String name, LandLordProfile landlord, String description){
+    public Flat(Long id, String name, LandLordProfile landlord, String description){
         this.id = id;
         this.name = name;
         this.landlord = landlord;
         this.description = description;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

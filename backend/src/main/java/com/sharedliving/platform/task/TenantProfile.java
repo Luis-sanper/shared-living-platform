@@ -22,6 +22,10 @@ public class TenantProfile {
     public TenantProfile() {
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public TenantProfile(User user){
         this.user = user;
     }
