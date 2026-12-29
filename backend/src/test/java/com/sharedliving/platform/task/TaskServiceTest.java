@@ -17,7 +17,14 @@ public class TaskServiceTest {
         when(repository.save(any(HouseholdTask.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        TaskService taskService = new TaskService(repository);
+        TenantProfileRepository tenantRepository = mock(TenantProfileRepository.class);
+        FlatRepository flatRepository = mock(FlatRepository.class);
+
+        TaskService taskService = new TaskService(
+                repository,
+                tenantRepository,
+                flatRepository
+        );
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -50,7 +57,14 @@ public class TaskServiceTest {
     @Test
     void shouldRejectTaskWithoutTitle() {
         HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
-        TaskService taskService = new TaskService(repository);
+        TenantProfileRepository tenantRepository = mock(TenantProfileRepository.class);
+        FlatRepository flatRepository = mock(FlatRepository.class);
+
+        TaskService taskService = new TaskService(
+                repository,
+                tenantRepository,
+                flatRepository
+        );
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -74,7 +88,14 @@ public class TaskServiceTest {
     @Test
     void shouldRejectTaskWithoutDescription() {
         HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
-        TaskService taskService = new TaskService(repository);
+        TenantProfileRepository tenantRepository = mock(TenantProfileRepository.class);
+        FlatRepository flatRepository = mock(FlatRepository.class);
+
+        TaskService taskService = new TaskService(
+                repository,
+                tenantRepository,
+                flatRepository
+        );
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
@@ -98,7 +119,14 @@ public class TaskServiceTest {
     @Test
     void shouldRejectTenantFromDifferentFlat() {
         HouseholdTaskRepository repository = mock(HouseholdTaskRepository.class);
-        TaskService taskService = new TaskService(repository);
+        TenantProfileRepository tenantRepository = mock(TenantProfileRepository.class);
+        FlatRepository flatRepository = mock(FlatRepository.class);
+
+        TaskService taskService = new TaskService(
+                repository,
+                tenantRepository,
+                flatRepository
+        );
 
         User user = new User(1L, "Luis", "luis@test.com");
         TenantProfile tenant = new TenantProfile(user);
