@@ -9,12 +9,44 @@ import java.util.List;
 public class TaskService {
 
     private final HouseholdTaskRepository taskRepository;
+    private final TenantProfileRepository tenantProfileRepository;
+    private final FlatRepository flatRepository;
 
-    public TaskService(HouseholdTaskRepository taskRepository) {
+    public TaskService(
+            HouseholdTaskRepository taskRepository,
+            TenantProfileRepository tenantProfileRepository,
+            FlatRepository flatRepository) {
+
         this.taskRepository = taskRepository;
+        this.tenantProfileRepository = tenantProfileRepository;
+        this.flatRepository = flatRepository;
+    }
+    // Sprint 2
+
+    public HouseholdTask createTask(
+            Long tenantId,
+            Long flatId,
+            String title,
+            String description,
+            LocalDateTime dueDate) {
+
+        TenantProfile tenant = tenantProfileRepository
+                .findById(tenantId)
+                .orElseThrow(() -> new IllegalArgumentException("Tenant not found."));
+
+        Flat flat = flatRepository
+                .findById(flatId)
+                .orElseThrow(() -> new IllegalArgumentException("Flat not found."));
+
+        return createTask(
+                tenant,
+                flat,
+                title,
+                description,
+                dueDate
+        );
     }
 
-    // Sprint 2
     public HouseholdTask createTask(
             TenantProfile tenant,
             Flat flat,
@@ -23,7 +55,7 @@ public class TaskService {
             LocalDateTime dueDate) {
 
         if (tenant.getFlat() != flat) {
-            throw new IllegalStateException("Tenant does not belong to this flat.");
+            throw new FlatAccessDeniedException("Tenant does not belong to this flat.");
         }
 
         if (title == null || title.isBlank()) {
