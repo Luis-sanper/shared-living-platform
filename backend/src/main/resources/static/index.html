@@ -3,84 +3,537 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shared Living Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7f6;
+            color: #23332d;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e0e5e2;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #36775b;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #dcece3;
+            color: #36775b;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .profile small {
+            color: #74817b;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 235px 1fr;
+            min-height: calc(100vh - 77px);
+        }
+
+        aside {
+            background: white;
+            border-right: 1px solid #e0e5e2;
+            padding: 25px 16px;
+        }
+
+        .flat-name {
+            padding: 12px;
+            margin-bottom: 24px;
+        }
+
+        .flat-name small {
+            display: block;
+            color: #74817b;
+            margin-top: 6px;
+        }
+
+        .nav-heading {
+            color: #849089;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 24px 12px 10px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .active {
+            background: #e4f0e9;
+            color: #286347;
+            font-weight: bold;
+        }
+
+        .unavailable {
+            color: #909b95;
+        }
+
+        main {
+            padding: 35px;
+            max-width: 1300px;
+            width: 100%;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #74817b;
+            margin-bottom: 30px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e0e5e2;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 18px 0 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            border: 1px solid #d5ded8;
+            border-radius: 7px;
+            padding: 11px;
+            font: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #b6d6c3;
+            border-color: #36775b;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #36775b;
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        button:hover {
+            background: #285d46;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .task {
+            border: 1px solid #e0e5e2;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task h3 {
+            font-size: 16px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .task p {
+            color: #64736a;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            background: #fff1d9;
+            color: #93691b;
+            font-size: 11px;
+            border-radius: 20px;
+            padding: 5px 9px;
+        }
+
+        .completed {
+            background: #e4f0e9;
+            color: #286347;
+        }
+
+        .date {
+            border-top: 1px solid #edf0ee;
+            padding-top: 12px;
+            font-size: 12px;
+            color: #74817b;
+        }
+
+        #message {
+            color: #36775b;
+            font-size: 13px;
+        }
+
+        #message.error {
+            color: #b42318;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .empty {
+            color: #74817b;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 950px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                border-right: none;
+                border-bottom: 1px solid #e0e5e2;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>Household Tasks</h1>
+<header>
 
-<form id="taskForm">
-    <input type="text" id="title" placeholder="Task title">
-    <input type="text" id="description" placeholder="Task description">
-    <button type="submit">Create task</button>
-</form>
+    <div class="brand">Shared Living</div>
 
-<h2>Tasks</h2>
+    <div class="profile">
+        <div class="avatar">L</div>
+        <div>
+            <strong>Luis</strong>
+            <small>Demo tenant</small>
+        </div>
+    </div>
 
-<ul id="taskList"></ul>
+</header>
+
+<div class="layout">
+
+    <aside>
+
+        <div class="flat-name">
+            <strong>Test Flat</strong>
+            <small>Tenant workspace</small>
+        </div>
+
+        <nav>
+
+            <div class="nav-heading">My household</div>
+
+            <a class="nav-item active" href="#household-tasks"
+               aria-current="page">
+                Household tasks
+            </a>
+
+            <div class="nav-heading">Planned features</div>
+
+            <span class="nav-item unavailable">My flat</span>
+            <span class="nav-item unavailable">Household items</span>
+            <span class="nav-item unavailable">Maintenance</span>
+            <span class="nav-item unavailable">Messages</span>
+            <span class="nav-item unavailable">Social activities</span>
+
+        </nav>
+
+    </aside>
+
+    <main id="household-tasks">
+
+        <h1>Household tasks</h1>
+        <p class="subtitle">
+            Create and view your tasks for Test Flat.
+        </p>
+
+        <div class="content-grid">
+
+            <section class="panel">
+
+                <h2>Create a task</h2>
+
+                <form id="taskForm">
+
+                    <label for="title">Title</label>
+                    <input type="text" id="title"
+                           placeholder="e.g. Clean the kitchen"
+                           required>
+
+                    <label for="description">Description</label>
+                    <textarea id="description"
+                              placeholder="What needs to be done?"
+                              required></textarea>
+
+                    <label for="dueDate">Due date (optional)</label>
+                    <input type="datetime-local" id="dueDate"
+                           max="2099-12-31T23:59">
+
+                    <button id="submitButton" type="submit">
+                        Create task
+                    </button>
+
+                    <p id="message" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>My tasks</h2>
+
+                <ul id="taskList"></ul>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
 
 <script>
-    // Get the form and the task list from the HTML
+
+    // Temporary demo profile until authentication is implemented
+    const demoProfile = {
+        userId: 1,
+        tenantId: 1,
+        flatId: 1
+    };
+
     const form = document.getElementById("taskForm");
     const taskList = document.getElementById("taskList");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
 
-    // This code runs when the user submits the form
-    form.addEventListener("submit", async function(event) {
+    function showMessage(text, error = false) {
 
-        // Prevent the page from reloading
-        event.preventDefault();
-
-        // Read the values written by the user
-        const title = document.getElementById("title").value;
-        const description = document.getElementById("description").value;
-
-        // Send the new task to the backend using POST /tasks
-        await fetch("/tasks", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                title: title,
-                description: description
-            })
-        });
-
-        // Clear the form after creating the task
-        form.reset();
-
-        // Reload the task list to show the new task
-        loadTasks();
-    });
-
-    // Function that gets all tasks from the backend
-    async function loadTasks() {
-
-        // Ask the backend for all tasks using GET /tasks
-        const response = await fetch("/tasks");
-
-        // Convert the JSON response into JavaScript objects
-        const tasks = await response.json();
-
-        // Clear the current list before showing the updated one
-        taskList.innerHTML = "";
-
-        // Go through every task received from the backend
-        tasks.forEach(function(task) {
-
-            // Create a new <li> element
-            const item = document.createElement("li");
-
-            // Put the task title and description inside the <li>
-            item.textContent = task.title + " - " + task.description;
-
-            // Add the <li> to the task list
-            taskList.appendChild(item);
-        });
+        message.textContent = text;
+        message.classList.toggle("error", error);
     }
 
-    // Load the tasks when the page opens
+    // Create a household task
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const task = {
+            tenantId: demoProfile.tenantId,
+            flatId: demoProfile.flatId,
+            title: document.getElementById("title").value,
+            description: document.getElementById("description").value,
+            dueDate: document.getElementById("dueDate").value || null
+        };
+
+        submitButton.disabled = true;
+
+        try {
+
+            const response = await fetch("/tasks", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(task)
+            });
+
+            if (!response.ok) {
+
+                const error = await response.json().catch(() => ({}));
+
+                showMessage(
+                    error.error || "Could not create task.",
+                    true
+                );
+
+                return;
+            }
+
+            form.reset();
+
+            showMessage("Task created successfully.");
+
+            await loadTasks();
+
+        } catch (error) {
+
+            showMessage("Could not connect to the server.", true);
+
+        } finally {
+
+            submitButton.disabled = false;
+        }
+    });
+
+    // Retrieve the tasks from the API
+    async function loadTasks() {
+
+        try {
+
+            const response = await fetch("/tasks");
+
+            if (!response.ok) {
+                throw new Error("Could not load tasks.");
+            }
+
+            const tasks = await response.json();
+
+            // Demo UI filter only. Real permissions must be enforced
+            // by the backend once authentication is implemented.
+            const myTasks = tasks.filter(task =>
+                task.flatId === demoProfile.flatId &&
+                task.creatorId === demoProfile.userId
+            );
+
+            taskList.innerHTML = "";
+
+            if (myTasks.length === 0) {
+
+                const empty = document.createElement("li");
+                empty.className = "empty";
+                empty.textContent = "You have no household tasks yet.";
+
+                taskList.appendChild(empty);
+
+                return;
+            }
+
+            myTasks.forEach(function(task) {
+
+                const item = document.createElement("li");
+                item.className = "task";
+
+                const taskHeader = document.createElement("div");
+                taskHeader.className = "task-header";
+
+                const title = document.createElement("h3");
+                title.textContent = task.title;
+
+                const status = document.createElement("span");
+                status.className = task.completed
+                    ? "status completed"
+                    : "status";
+
+                status.textContent = task.completed
+                    ? "Completed"
+                    : "Pending";
+
+                const description = document.createElement("p");
+                description.textContent = task.description;
+
+                const date = document.createElement("div");
+                date.className = "date";
+
+                date.textContent = task.dueDate
+                    ? "Due: " + task.dueDate.replace("T", " ")
+                    : "No due date";
+
+                taskHeader.appendChild(title);
+                taskHeader.appendChild(status);
+
+                item.appendChild(taskHeader);
+                item.appendChild(description);
+                item.appendChild(date);
+
+                taskList.appendChild(item);
+            });
+
+        } catch (error) {
+
+            taskList.textContent = "Could not load household tasks.";
+        }
+    }
+
     loadTasks();
 
 </script>
