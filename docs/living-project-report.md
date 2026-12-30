@@ -308,7 +308,7 @@ The application now has a more developed technical foundation and persistent hou
 
 The full review, feedback, backlog changes and retrospective are available in:
 
-[Sprint 2 Review and Retrospective](Sprint2-review-and-retrospective.md)
+[Sprint 2 Review and Retrospective](Sprint%202%20Review%20and%20Retrospective.md)
 
 ---
 
