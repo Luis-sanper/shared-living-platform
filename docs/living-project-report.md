@@ -256,3 +256,74 @@ Future development will focus on completing more of the high-priority backlog, i
 - Persistent storage.
 
 The updated Product Backlog and the lessons from Sprint 1 will be used to plan Sprint 2.
+
+---
+
+## 12. Sprint 2 Implementation
+
+Sprint 2 focused on extending the initial vertical slice developed during Sprint 1 and establishing the main technical foundation of the application.
+
+The main developments were:
+
+- Creation of the user, tenant, landlord, flat and room domain models.
+- Introduction of relationships between the domain entities.
+- Implementation of persistent storage using JPA and H2.
+- Extension of household tasks with due dates, creators and flat relationships.
+- Extension of the REST API and introduction of DTOs.
+- Implementation of validation and HTTP error handling.
+- Addition of unit, persistence and REST controller tests.
+- Redesign of the web interface into a tenant dashboard.
+
+The current implementation follows this flow:
+
+**Web interface → REST API → Business logic → JPA repositories → Database**
+
+A temporary demo profile is currently used to demonstrate the household task functionality until real authentication is implemented.
+
+---
+
+## 13. Domain and Architecture Evolution
+
+During Sprint 2, the domain model was refined to separate user accounts from tenant and landlord profiles.
+
+Composition was selected instead of inheritance because a single user could potentially have both profiles. This approach separates account information from role-specific responsibilities and provides greater flexibility for future development.
+
+Services were introduced to coordinate operations involving multiple domain entities.
+
+Persistent storage was introduced to replace the temporary in-memory approach used during Sprint 1. JPA and H2 were selected because they provide a relatively simple persistence solution appropriate for the current project scale.
+
+The REST API was also extended using DTOs to separate internal domain entities from the information exchanged with the client.
+
+---
+
+## 14. Sprint 2 Review and Lessons Learned
+
+Sprint 2 showed the importance of testing the communication between different application layers incrementally.
+
+Problems involving JSON serialization and HTTP error handling were identified through manual API testing and corrected before the final interface was completed.
+
+The increment was tested through automated tests and manual end-to-end testing.
+
+The application now has a more developed technical foundation and persistent household task creation. However, the complete task management workflow and authentication system remain unfinished.
+
+The full review, feedback, backlog changes and retrospective are available in:
+
+[Sprint 2 Review and Retrospective](Sprint2-review-and-retrospective.md)
+
+---
+
+## 15. Current Status and Next Sprint
+
+The main priority for Sprint 3 will be to improve the practical functionality of the application by building on the existing domain model and architecture.
+
+Future development will prioritize:
+
+- User registration, authentication and profile selection.
+- Flat membership and invitations.
+- Task assignment, editing, deletion and completion.
+- User authorization and task visibility.
+
+Secondary features will remain in the Product Backlog and will be considered according to the available development time.
+
+The objective is to complete smaller end-to-end user stories and verify their acceptance criteria before considering them finished.
+
